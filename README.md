@@ -91,11 +91,6 @@ Le script genere automatiquement:
 
 Le projet permet d'identifier les variables les plus informatives pour predire la maladie cardiaque, tout en fournissant des indicateurs standards de qualite de modele (AUC, calibration, classification).
 
-## Limites
-
-- Dataset de taille moderee et potentiellement biaise selon l'echantillonnage d'origine.
-- Evaluation effectuee sur l'echantillon disponible (pas de validation externe dans cette version).
-
 ## Contexte academique
 
 Ce travail est une relecture professionnelle d'un projet universitaire 2024. Les objectifs pedagogiques initiaux (analyse descriptive, tests statistiques, regression logistique, selection descendante) sont conserves.
@@ -108,3 +103,77 @@ Ce travail est une relecture professionnelle d'un projet universitaire 2024. Les
 ## Licence
 
 Ce projet est publie sous licence MIT. Voir `LICENSE`.
+
+---
+
+## English Version
+
+## Overview
+
+This academic project was completed in 2024 for the **Data Analysis** module (Software Engineering Bachelor's degree).
+
+This repository contains a cleaned and portfolio-ready version of the original work for GitHub, job applications, and CV use.
+
+## Goal
+
+Analyze the Cleveland Heart Disease dataset to:
+
+- identify key factors associated with heart disease,
+- build a predictive logistic regression model,
+- evaluate statistical significance and predictive performance.
+
+## Dataset
+
+- Source: Cleveland Heart Disease Dataset (Kaggle version)
+- File: `heart_cleveland_upload.csv`
+- Observed size: 297 rows (excluding header), 14 variables
+- Target variable: `condition` (`0` = no disease, `1` = disease)
+
+## Method
+
+The script `ProjetCardiaque.R` includes:
+
+1. Data loading and validation
+2. Descriptive statistics and missing value handling
+3. Univariate analysis and visual exploration
+4. Statistical testing
+5. Backward variable selection **without using `step()`**
+6. Logistic model training and evaluation
+   - confusion matrix
+   - ROC curve / AUC
+   - Hosmer-Lemeshow goodness-of-fit test
+7. Export of all results in `results/`
+
+## Requirements
+
+R (>= 4.1 recommended) with packages:
+
+- `dplyr`
+- `ggplot2`
+- `tidyr`
+- `car`
+- `lmtest`
+- `ResourceSelection`
+- `pROC`
+- `caret`
+
+## Run
+
+From the repository root:
+
+```r
+source("ProjetCardiaque.R")
+```
+
+Generated outputs:
+
+- `results/model_summary.txt`
+- `results/descriptive_summary.txt`
+- `results/wald_table.csv`
+- `results/confusion_matrix.csv`
+- `results/session_info.txt`
+- `results/plots/*.png`
+
+## Academic Context
+
+This is a professional refresh of a 2024 academic project. The original learning objectives (descriptive analysis, statistical tests, logistic regression, and backward selection) are fully preserved.
