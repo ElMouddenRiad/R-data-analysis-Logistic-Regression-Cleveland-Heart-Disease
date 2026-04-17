@@ -1,0 +1,13 @@
+# R session files
+.RData
+.Rhistory
+
+# RStudio / project settings
+.Rproj.user/
+
+# Generated results
+results/
+
+# OS files
+.DS_Store
+Thumbs.db
